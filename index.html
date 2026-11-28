@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#e9e6e1">
+  <meta name="description" content="Калькулятор гипса, воды, СВВ-500 КЛАССИК и красителя для заливки форм.">
+  <title>Гипс — расчёт пропорций</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy"><strong>Гипс</strong><span>расчёт пропорций</span></div>
+      <div class="header-badge">СВВ-500 · КЛАССИК</div>
+    </header>
+
+    <main>
+      <div class="intro"><h1>Точный замес<br><em>без лишних расчётов.</em></h1><p>Выберите марку гипса и задайте количество. Остальное посчитаем сразу.</p></div>
+      <div class="mode-switch" role="tablist" aria-label="Режим расчёта">
+        <button type="button" role="tab" id="tab-batch" aria-selected="true" aria-controls="panel-batch" data-mode="batch">По массе гипса</button>
+        <button type="button" role="tab" id="tab-water" aria-selected="false" aria-controls="panel-water" data-mode="water">По воде</button>
+      </div>
+      <div class="workspace">
+        <section class="panel controls-panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch">
+          <div class="section-heading"><h2>Параметры замеса</h2><span>01 / 02</span></div>
+          <div class="field-block">
+            <h3>Марка гипса</h3>
+            <div class="choice-grid two" id="gypsum-type" role="group" aria-label="Марка гипса">
+              <button type="button" class="choice selected" data-gypsum="strong" aria-pressed="true"><strong>Г-16</strong><small>ГВВС-16</small></button>
+              <button type="button" class="choice" data-gypsum="standard" aria-pressed="false"><strong>Г-3…Г-10</strong><small>и алебастр</small></button>
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="label-row"><label for="gypsum-mass">Сухой гипс</label><span>граммы</span></div>
+            <div class="amount-control"><button type="button" class="step" data-step-target="gypsum-mass" data-step="-50" aria-label="Уменьшить массу на 50 граммов">−</button><div class="amount-well"><input id="gypsum-mass" type="text" inputmode="decimal" value="300" aria-describedby="mass-hint"><b>г</b></div><button type="button" class="step" data-step-target="gypsum-mass" data-step="50" aria-label="Увеличить массу на 50 граммов">+</button></div>
+            <p class="hint" id="mass-hint">Масса сухого гипса до добавления воды</p>
+          </div>
+          <div class="field-block">
+            <div class="label-row"><h3>Добавка СВВ-500</h3><span>КЛАССИК</span></div>
+            <div class="choice-grid four" id="additive-percent" role="group" aria-label="Процент добавки"><button type="button" data-percent="1" aria-pressed="false">1%</button><button type="button" data-percent="2" aria-pressed="false">2%</button><button type="button" data-percent="3" aria-pressed="true" class="selected">3%</button><button type="button" data-percent="4" aria-pressed="false">4%</button></div>
+            <p class="hint">Количество воды меняется вместе с процентом добавки.</p>
+          </div>
+          <div class="field-block color-toggle-row"><div><h3>Несколько цветов</h3><p class="hint">Разделить замес по отдельным ёмкостям</p></div><label class="toggle"><input id="multi-color" type="checkbox"><span aria-hidden="true"></span><span class="sr-only">Несколько цветов</span></label></div>
+          <p class="hint pigment-hint">Краситель рассчитывается автоматически: 5% от массы гипса.</p>
+          <div id="multi-color-area" hidden><div class="color-section-head"><div><h3>Доли цветов</h3><p class="hint">Измените одну долю — остальные подстроятся автоматически</p></div><strong id="share-total">100%</strong></div><div id="color-rows"></div><button type="button" id="add-color" class="secondary-action">+ Добавить цвет</button><p class="validation" id="share-error" role="alert" hidden></p></div>
+        </section>
+
+        <section class="panel controls-panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" hidden>
+          <div class="section-heading"><h2>Расчёт по воде</h2><span>01 / 02</span></div>
+          <p class="panel-lead">Измерьте воду в молде или укажите воду для замеса — это разные расчёты.</p>
+          <div class="submode-switch" role="group" aria-label="Что измерено"><button type="button" data-water-mode="mold" class="selected" aria-pressed="true">Вода в молде</button><button type="button" data-water-mode="mix" aria-pressed="false">Вода для замеса</button></div>
+          <div class="field-block"><h3>Марка гипса</h3><div class="choice-grid two" id="water-gypsum-type" role="group" aria-label="Марка гипса для расчёта по воде"><button type="button" class="choice selected" data-gypsum="strong" aria-pressed="true"><strong>Г-16</strong><small>ГВВС-16</small></button><button type="button" class="choice" data-gypsum="standard" aria-pressed="false"><strong>Г-3…Г-10</strong><small>и алебастр</small></button></div></div>
+          <div class="field-block"><div class="label-row"><h3>Добавка СВВ-500</h3><span>КЛАССИК</span></div><div class="choice-grid four" id="water-additive-percent" role="group" aria-label="Процент добавки для расчёта по воде"><button type="button" data-percent="1" aria-pressed="false">1%</button><button type="button" data-percent="2" aria-pressed="false">2%</button><button type="button" data-percent="3" aria-pressed="true" class="selected">3%</button><button type="button" data-percent="4" aria-pressed="false">4%</button></div></div>
+          <div class="field-block"><div class="label-row"><label id="water-amount-label" for="water-amount">Сколько воды поместилось в молд</label><span>миллилитры</span></div><div class="amount-control"><button type="button" class="step" data-step-target="water-amount" data-step="-10" aria-label="Уменьшить объём на 10 миллилитров">−</button><div class="amount-well"><input id="water-amount" type="text" inputmode="decimal" value="200"><b>мл</b></div><button type="button" class="step" data-step-target="water-amount" data-step="10" aria-label="Увеличить объём на 10 миллилитров">+</button></div><p class="hint" id="water-amount-hint">Налейте воду в молд до нужного уровня, затем измерьте её объём.</p></div>
+          <div id="mold-options"><div class="field-block"><div class="label-row"><label for="mold-factor">Оценка расхода гипса</label><span>г на 1 мл формы</span></div><div class="factor-row"><div class="compact-input"><input id="mold-factor" type="text" inputmode="decimal" value="1,5" aria-describedby="factor-hint"><b>г/мл</b></div><button type="button" class="text-action" id="reset-factor">Сбросить</button></div><p class="hint" id="factor-hint">Коэффициент 1,5 — ориентир. Уточните его по своему готовому изделию: масса сухого гипса ÷ объём молда.</p></div><div class="field-block"><div class="label-row"><label for="reserve">Запас на потери</label><span id="reserve-value">5%</span></div><input id="reserve" type="range" min="0" max="20" step="1" value="5"><div class="range-ends"><span>0%</span><span>20%</span></div></div></div>
+          <p class="hint pigment-hint">Краситель рассчитывается автоматически: 5% от массы гипса.</p>
+        </section>
+
+        <a class="mobile-result-link" href="#results">Смотреть результат <span aria-hidden="true">↓</span></a>
+        <aside class="panel result-panel" id="results" aria-live="polite"><div class="section-heading"><h2>Результат</h2><span>02 / 02</span></div><div id="result-content"></div></aside>
+      </div>
+    </main>
+    <footer>Расчётные значения округлены для удобства взвешивания. Проверяйте рекомендации производителей гипса и красителя.</footer>
+  </div>
+</body>
+</html>
